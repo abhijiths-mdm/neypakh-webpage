@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayePankh Foundation — New Wings for Every Child</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root {
+  /* Constant colors / variables */
+  --navy: #1B3A4B;
+  --cream: #FFF8EC;
+  --cream-soft: #FBF0DC;
+  
+  --marigold: #F4A340;
+  --marigold-deep: #E2871F;
+  --terracotta: #E85D4E;
+  --wing-green: #2D7D6E;
+  --radius: 18px;
+  --display: "Fraunces", serif;
+  --body: "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Theme-specific colors (Light mode default) */
+  --bg-color: #FFF8EC;
+  --bg-soft: #FBF0DC;
+  --text-color: #1B3A4B;
+  --text-soft: #2C5066;
+  --card-bg: #ffffff;
+  --border-color: rgba(27,58,75,0.12);
+  --shadow-color: rgba(27,58,75,0.08);
+  --shadow: 0 10px 30px var(--shadow-color);
+  --nav-bg: rgba(255,248,236,0.88);
+  --nav-border: rgba(27,58,75,0.12);
+  --accent-glow: rgba(232,93,78,0.15);
+  
+  --timeline-line-bg: rgba(232,93,78,0.15);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0b1320;
+  --bg-soft: #141f32;
+  --text-color: #f1f5f9;
+  --text-soft: #94a3b8;
+  --card-bg: #111a2e;
+  --border-color: rgba(241,245,249,0.10);
+  --shadow-color: rgba(0,0,0,0.3);
+  --shadow: 0 12px 35px var(--shadow-color);
+  --nav-bg: rgba(11,19,32,0.88);
+  --nav-border: rgba(241,245,249,0.10);
+  --accent-glow: rgba(244,163,64,0.25);
+  
+  --timeline-line-bg: rgba(244,163,64,0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--body);
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--ease-in-out), color 0.4s var(--ease-in-out);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-soft);
+  border-radius: 5px;
+  border: 3px solid var(--bg-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terracotta);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+.eyebrow {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  transition: color 0.3s;
+}
+[data-theme="dark"] .eyebrow {
+  color: var(--marigold);
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+section { position: relative; }
+:focus-visible { outline: 3px solid var(--marigold-deep); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+
+/* ============================= SCROLL PROGRESS BAR ============================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(to right, var(--terracotta), var(--marigold), var(--wing-green));
+  z-index: 1000;
+  transition: width 0.1s ease-out;
+}
+
+/* ============================= NAV ============================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.4s var(--ease-in-out), border-color 0.4s var(--ease-in-out);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-color);
+  transition: color 0.4s;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease);
+}
+.brand:hover .brand-mark {
+  transform: rotate(-10deg) scale(1.1);
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  position: relative;
+}
+.nav-links button {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  padding: 6px 2px;
+  position: relative;
+  transition: color .25s var(--ease);
+}
+.nav-links button:hover {
+  color: var(--text-color);
+}
+.nav-links button[aria-current="page"] {
+  color: var(--text-color);
+}
+.nav-underline {
+  position: absolute;
+  bottom: -2px;
+  height: 3px;
+  background: var(--terracotta);
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+  pointer-events: none;
+  width: 0;
+  left: 0;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s var(--ease);
+}
+.theme-toggle:hover {
+  background: var(--border-color);
+  transform: scale(1.08);
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+html:not([data-theme="dark"]) .theme-toggle .sun-icon { display: none; }
+html[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+.nav-cta {
+  background: var(--terracotta);
+  color: white !important;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(232,93,78,0.35);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color 0.3s;
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(232,93,78,0.45);
+  background: var(--terracotta);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+}
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: all .3s var(--ease);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 28px 18px;
+  transition: background-color 0.4s var(--ease-in-out);
+}
+.mobile-menu.show { display: flex; }
+.mobile-menu button {
+  text-align: left;
+  padding: 12px 4px;
+  font-weight: 600;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1rem;
+}
+.mobile-menu button[aria-current="page"] { color: var(--terracotta); }
+
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ============================= HERO ============================= */
+.hero {
+  position: relative;
+  padding: 90px 0 140px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 50px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 10;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  color: var(--text-color);
+  margin: 18px 0 22px;
+  transition: color 0.4s;
+}
+.hero h1 em { font-style: italic; color: var(--terracotta); font-weight: 500; }
+.hero p.lede { font-size: 1.18rem; color: var(--text-soft); max-width: 520px; margin-bottom: 34px; transition: color 0.4s; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .98rem;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+}
+.btn-primary { background: var(--terracotta); color: #fff; box-shadow: 0 8px 22px rgba(232,93,78,0.35); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(232,93,78,0.45); }
+.btn-ghost { background: transparent; color: var(--text-color); border: 2px solid var(--text-color); }
+.btn-ghost:hover { background: var(--text-color); color: var(--bg-color); transform: translateY(-3px); }
+
+/* Wing flight visual */
+.wing-stage { position: relative; height: 420px; }
+.wing-arc-svg { width: 100%; height: 100%; }
+.flight-dot {
+  filter: drop-shadow(0 4px 10px rgba(232,93,78,0.4));
+}
+.flutter { animation: flutter 2.6s ease-in-out infinite; }
+@keyframes flutter {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-4deg); }
+}
+.diagonal-cut {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+  background: var(--navy);
+  clip-path: polygon(0 60%, 100% 0%, 100% 100%, 0% 100%);
+}
+[data-theme="dark"] .diagonal-cut {
+  background: #060b13;
+}
+
+/* floating decorative wing shapes */
+.bg-wing {
+  position: absolute; opacity: .06; pointer-events: none;
+  transition: transform 0.2s ease-out;
+}
+.bg-wing svg { width: 100%; height: 100%; }
+
+/* ============================= SCROLL-LINKED FLIGHT PATH ============================= */
+.bg-scroll-path-wrap {
+  position: absolute;
+  top: 15%;
+  bottom: 5%;
+  right: 4%;
+  width: 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.bg-scroll-path-svg {
+  width: 100%;
+  height: 100%;
+}
+.scroll-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 2.2rem;
+  transition: transform 0.1s ease-out;
+  transform-origin: center;
+  z-index: 2;
+  filter: drop-shadow(0 4px 12px rgba(232, 93, 78, 0.3));
+}
+
+/* ============================= IMPACT / SIGNATURE COUNTER ============================= */
+.impact {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 100px 0 110px;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s var(--ease-in-out);
+}
+[data-theme="dark"] .impact {
+  background: #080d17;
+}
+.impact .eyebrow { color: var(--marigold); }
+.impact h2 { color: var(--cream); font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 14px 0 50px; max-width: 640px; }
+.flightpath-wrap { position: relative; padding: 30px 0 10px; }
+.flightpath-svg { width: 100%; display: block; }
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  color: var(--marigold);
+  transition: text-shadow 0.3s;
+}
+.stat-num.glow-pulse {
+  text-shadow: 0 0 15px var(--marigold);
+}
+.stat-label { font-size: .92rem; color: rgba(255,248,236,0.75); margin-top: 6px; }
+
+@media (max-width: 860px) {
+  .impact-stats { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+}
+
+/* ============================= REVEAL ANIMATION ============================= */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-stagger > * { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal-stagger.in > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.in > *:nth-child(1) { transition-delay: .05s; }
+.reveal-stagger.in > *:nth-child(2) { transition-delay: .15s; }
+.reveal-stagger.in > *:nth-child(3) { transition-delay: .25s; }
+.reveal-stagger.in > *:nth-child(4) { transition-delay: .35s; }
+.reveal-stagger.in > *:nth-child(5) { transition-delay: .45s; }
+.reveal-stagger.in > *:nth-child(6) { transition-delay: .55s; }
+
+/* ============================= PROGRAMS ============================= */
+.programs { padding: 110px 0; }
+.section-head { max-width: 680px; margin-bottom: 56px; }
+.section-head h2 { font-size: clamp(2rem, 3.6vw, 2.7rem); color: var(--text-color); margin-top: 14px; transition: color 0.4s; }
+.section-head p { color: var(--text-soft); font-size: 1.08rem; margin-top: 14px; transition: color 0.4s; }
+
+.program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.program-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 34px 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.4s var(--ease-in-out), border-color 0.4s var(--ease-in-out), transform 0.1s var(--ease), box-shadow 0.1s var(--ease);
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+.program-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  transition: transform 0.3s var(--ease);
+}
+.program-card:hover .program-icon {
+  transform: translateZ(20px) scale(1.1);
+}
+.program-card h3 { font-size: 1.3rem; color: var(--text-color); margin-bottom: 10px; transition: color 0.4s, transform 0.3s var(--ease); transform-style: preserve-3d; }
+.program-card:hover h3 { transform: translateZ(10px); }
+.program-card p { color: var(--text-soft); font-size: .98rem; transition: color 0.4s; }
+
+@media (max-width: 900px) { .program-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .program-grid { grid-template-columns: 1fr; } }
+
+/* ============================= ACCORDION (interactive) ============================= */
+.faq { padding: 90px 0 130px; }
+.accordion { max-width: 780px; margin: 0 auto; }
+.acc-item { border-bottom: 1px solid var(--border-color); transition: border-color 0.4s; }
+.acc-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 4px; font-weight: 600; font-size: 1.08rem; color: var(--text-color); text-align: left;
+  transition: color 0.3s;
+}
+.acc-q:hover {
+  color: var(--terracotta);
+}
+.acc-q .plus {
+  width: 26px; height: 26px; flex-shrink: 0; position: relative; margin-left: 18px;
+}
+.acc-q .plus::before, .acc-q .plus::after {
+  content: ""; position: absolute; background: var(--terracotta); border-radius: 2px;
+  transition: transform .35s var(--ease);
+}
+.acc-q .plus::before { width: 18px; height: 3px; top: 11.5px; left: 4px; }
+.acc-q .plus::after { width: 3px; height: 18px; top: 4px; left: 11.5px; }
+.acc-item.open .plus::after { transform: rotate(90deg); }
+.acc-a {
+  max-height: 0; overflow: hidden; transition: max-height .4s var(--ease);
+}
+.acc-a-inner { padding: 0 4px 24px; color: var(--text-soft); font-size: .98rem; max-width: 680px; transition: color 0.4s; }
+
+/* ============================= TICKER ============================= */
+.ticker-wrap {
+  background: var(--marigold); overflow: hidden; padding: 16px 0;
+}
+.ticker { display: flex; width: max-content; animation: ticker 26s linear infinite; }
+.ticker span {
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: var(--navy);
+  padding: 0 36px; white-space: nowrap;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================= FOOTER ============================= */
+.site-footer {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 70px 0 30px;
+  transition: background-color 0.4s var(--ease-in-out);
+}
+[data-theme="dark"] .site-footer {
+  background: #060b13;
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+.footer-brand { font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin-bottom: 14px; }
+.footer-brand-tag { color: rgba(255,248,236,0.65); font-size: .95rem; max-width: 320px; }
+.footer-col h4 { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--marigold); margin-bottom: 16px; font-family: var(--body); font-weight: 700; }
+.footer-col button, .footer-col a { display: block; color: rgba(255,248,236,0.78); font-size: .95rem; margin-bottom: 11px; transition: color .2s, transform 0.2s; text-align: left; }
+.footer-col button:hover, .footer-col a:hover { color: var(--marigold); transform: translateX(4px); }
+.footer-bottom { border-top: 1px solid rgba(255,248,236,0.15); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: rgba(255,248,236,0.55); font-size: .85rem; }
+
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .wing-stage { height: 280px; order: -1; }
+}
+
+/* ============================= PAGE: ABOUT ============================= */
+.page-hero {
+  padding: 70px 0 60px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.4s var(--ease-in-out), border-color 0.4s var(--ease-in-out);
+}
+.page-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); color: var(--text-color); margin-top: 14px; transition: color 0.4s; }
+.page-hero p { max-width: 640px; color: var(--text-soft); font-size: 1.08rem; margin-top: 16px; transition: color 0.4s; }
+
+.timeline { padding: 100px 0; }
+.timeline-track { max-width: 760px; margin: 0 auto; position: relative; }
+.timeline-track::before {
+  content: ""; position: absolute; left: 18px; top: 6px; bottom: 6px; width: 4px;
+  background: var(--timeline-line-bg);
+  border-radius: 2px;
+  transition: background-color 0.4s;
+}
+.timeline-progress-line {
+  position: absolute;
+  left: 18px;
+  top: 6px;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--terracotta), var(--marigold));
+  height: 0%;
+  border-radius: 2px;
+  transition: height 0.1s ease-out;
+}
+.tl-item { position: relative; padding-left: 54px; margin-bottom: 46px; }
+.tl-dot {
+  position: absolute; left: 7px; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--terracotta); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 700; box-shadow: 0 0 0 6px var(--bg-color);
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+  z-index: 2;
+}
+.tl-item h3 { color: var(--text-color); font-size: 1.2rem; margin-bottom: 6px; transition: color 0.4s; }
+.tl-item p { color: var(--text-soft); font-size: .97rem; transition: color 0.4s; }
+
+.values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+.value-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.4s var(--ease-in-out), border-color 0.4s var(--ease-in-out), transform 0.3s var(--ease);
+}
+.value-card:hover {
+  transform: translateY(-5px);
+}
+.value-card h3 { color: var(--text-color); font-size: 1.1rem; margin-bottom: 8px; transition: color 0.4s; }
+.value-card p { color: var(--text-soft); font-size: .95rem; transition: color 0.4s; }
+@media (max-width: 700px) { .values-grid { grid-template-columns: 1fr; } }
+
+.credential-strip {
+  display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px;
+}
+.credential-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 10px 18px; font-size: .88rem; font-weight: 600; color: var(--text-color);
+  display: flex; align-items: center; gap: 8px;
+  transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+}
+.credential-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wing-green); }
+
+/* ============================= PAGE: GET INVOLVED ============================= */
+.tabs-wrap { padding: 90px 0 60px; }
+.tabs-nav { display: flex; gap: 10px; border-bottom: 2px solid var(--border-color); margin-bottom: 46px; flex-wrap: wrap; transition: border-color 0.4s; }
+.tab-btn {
+  padding: 14px 6px; font-weight: 700; color: var(--text-soft); position: relative; font-size: 1.02rem;
+  margin-right: 24px;
+  transition: color 0.3s;
+}
+.tab-btn::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 3px; width: 0; background: var(--terracotta); transition: width .3s var(--ease); }
+.tab-btn[aria-selected="true"] { color: var(--text-color); }
+.tab-btn[aria-selected="true"]::after { width: 100%; }
+.tab-panel { display: none; }
+.tab-panel.show { display: block; }
+
+.donate-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.donate-amt {
+  padding: 22px 10px; text-align: center; border-radius: 14px;
+  border: 2px solid var(--border-color);
+  font-weight: 700; font-size: 1.1rem; color: var(--text-color);
+  background: var(--card-bg);
+  transition: background-color 0.4s, border-color 0.3s var(--ease), color 0.4s, transform 0.3s var(--ease);
+}
+.donate-amt:hover { border-color: var(--terracotta); transform: translateY(-2px); }
+.donate-amt.selected { background: var(--terracotta); color: #fff; border-color: var(--terracotta); transform: translateY(-4px); }
+.donate-amt small { display: block; font-size: .72rem; font-weight: 500; color: var(--text-soft); margin-top: 4px; transition: color 0.4s; }
+.donate-amt.selected small { color: rgba(255,255,255,0.85); }
+@media (max-width: 600px) { .donate-options { grid-template-columns: repeat(2, 1fr); } }
+
+.donate-impact-note {
+  background: var(--bg-soft); border-radius: 14px; padding: 20px 24px; font-size: .97rem; color: var(--text-soft);
+  border-left: 4px solid var(--marigold-deep); margin-bottom: 36px; min-height: 64px;
+  transition: background-color 0.4s, color 0.4s, opacity 0.3s;
+  display: flex;
+  align-items: center;
+}
+.donate-impact-note strong { color: var(--text-color); transition: color 0.4s; }
+
+/* Polish Floating Forms */
+.volunteer-form { max-width: 600px; display: flex; flex-direction: column; gap: 24px; }
+.form-row {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.form-row label {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  transition: all 0.3s var(--ease);
+  pointer-events: none;
+  background: var(--card-bg);
+  padding: 0 4px;
+}
+/* When input is focused or has content, float label up */
+.form-row input:focus + label,
+.form-row input:not(:placeholder-shown) + label,
+.form-row textarea:focus + label,
+.form-row textarea:not(:placeholder-shown) + label,
+.form-row select:focus + label,
+.form-row select:valid + label {
+  top: -8px;
+  left: 12px;
+  font-size: 0.75rem;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+.form-row input, .form-row select, .form-row textarea {
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  font-family: inherit;
+  font-size: .97rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+  transition: background-color 0.4s, border-color 0.3s, color 0.4s;
+  width: 100%;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  border-color: var(--terracotta);
+  outline: none;
+}
+.form-success {
+  display: none; background: #E9F5F1; border: 1.5px solid var(--wing-green); border-radius: 14px;
+  padding: 22px 24px; color: var(--navy); font-weight: 600;
+}
+[data-theme="dark"] .form-success {
+  background: #112d26;
+  border-color: var(--wing-green);
+  color: #e9f5f1;
+}
+.form-success.show { display: block; animation: popIn .4s var(--ease); }
+@keyframes popIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+
+.partner-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .partner-cards { grid-template-columns: 1fr; } }
+.partner-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 30px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  transition: background-color 0.4s, border-color 0.4s, transform 0.3s var(--ease);
+}
+.partner-card:hover {
+  transform: translateY(-5px);
+}
+.partner-card .program-icon { margin: 0 auto 18px; }
+.partner-card h3 { color: var(--text-color); margin-bottom: 8px; font-size: 1.15rem; transition: color 0.4s; }
+.partner-card p { color: var(--text-soft); font-size: .92rem; transition: color 0.4s; }
+
+/* back to top */
+.to-top {
+  position: fixed; bottom: 26px; right: 26px; width: 50px; height: 50px; border-radius: 50%;
+  background: var(--text-color); color: var(--bg-color); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px var(--shadow-color); opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--ease), transform .25s var(--ease), background-color 0.4s, color 0.4s; z-index: 150;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+<body>
+
+<div id="scrollProgress" class="scroll-progress"></div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a href="#" class="brand" data-nav="home">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <path d="M24 6C24 6 14 10 10 20C7 27 9 35 16 39C16 39 13 30 18 24C21 20.5 24 19 24 19C24 19 27 20.5 30 24C35 30 32 39 32 39C39 35 41 27 38 20C34 10 24 6 24 6Z" fill="#E85D4E"/>
+      </svg>
+      NayePankh
+    </a>
+    <div class="nav-links">
+      <button data-nav="home" aria-current="page">Home</button>
+      <button data-nav="about">About Us</button>
+      <button data-nav="involved">Get Involved</button>
+      <button class="nav-cta" data-nav="involved" data-tab="donate">Donate</button>
+      <div class="nav-underline" id="navUnderline"></div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <!-- Sun Icon (visible in dark mode) -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon (visible in light mode) -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <button data-nav="home" aria-current="page">Home</button>
+    <button data-nav="about">About Us</button>
+    <button data-nav="involved">Get Involved</button>
+    <button data-nav="involved" data-tab="donate" style="color:var(--terracotta)">Donate Now</button>
+  </div>
+</header>
+
+<!-- ============================= PAGE 1: HOME ============================= -->
+<main class="page active" id="page-home">
+
+  <div class="bg-scroll-path-wrap" aria-hidden="true">
+    <svg class="bg-scroll-path-svg" viewBox="0 0 100 1200" preserveAspectRatio="none">
+      <path id="scrollFlightPath" d="M 50 0 Q 85 200, 15 400 T 85 800 T 50 1200" stroke="var(--terracotta)" stroke-width="2.5" stroke-dasharray="6 8" fill="none" opacity="0.2"/>
+    </svg>
+    <div id="scrollBird" class="scroll-bird">🕊️</div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow reveal">UP GOVT. REGISTERED · 12A &amp; 80G NGO</p>
+        <h1 class="reveal">Every child deserves <em>new wings</em> to rise.</h1>
+        <p class="lede reveal">NayePankh Foundation is a youth-led movement uplifting underprivileged communities across India — through food, education, menstrual health, and warmth, one neighbourhood at a time.</p>
+        <div class="hero-actions reveal">
+          <button class="btn btn-primary" data-nav="involved" data-tab="donate">Donate Now →</button>
+          <button class="btn btn-ghost" data-nav="involved" data-tab="volunteer">Volunteer With Us</button>
+        </div>
+      </div>
+      <div class="wing-stage reveal">
+        <svg class="wing-arc-svg" viewBox="0 0 400 420" fill="none">
+          <path id="arcPath" d="M40 380 C 40 200, 150 60, 360 50" stroke="#1B3A4B" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity="0.35"/>
+          <circle cx="40" cy="380" r="5" fill="#2D7D6E"/>
+          <circle cx="360" cy="50" r="5" fill="#F4A340"/>
+        </svg>
+        <div class="flutter" style="position:absolute;top:8%;left:78%;font-size:2.6rem;" aria-hidden="true">🕊️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: Flight-path impact counter -->
+  <section class="impact" id="impactSection">
+    <div class="container">
+      <p class="eyebrow">OUR FLIGHT SO FAR</p>
+      <h2 class="reveal">Since taking off in the pandemic, here's the distance we've covered together.</h2>
+      <div class="impact-stats reveal-stagger" id="statsGrid">
+        <div class="stat">
+          <div class="stat-num" data-target="200000" data-suffix="+">0</div>
+          <div class="stat-label">People helped directly</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="50000" data-suffix="+">0</div>
+          <div class="stat-label">Meals &amp; ration kits served</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="15000" data-suffix="+">0</div>
+          <div class="stat-label">Sanitary kits distributed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="500" data-suffix="+">0</div>
+          <div class="stat-label">Student volunteers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">WHERE WE WORK</p>
+        <h2>Four wings, one mission.</h2>
+        <p>Each program is a different way we help someone stand a little taller — run on the ground by student volunteers, not from behind a desk.</p>
+      </div>
+      <div class="program-grid reveal-stagger">
+        <div class="program-card">
+          <div class="program-icon" style="background:#FDEFE3;">🍛</div>
+          <h3>Food Relief</h3>
+          <p>Hot, nutritious meals for pavement dwellers and daily-wage families — plus a bowl for the strays nobody else feeds.</p>
+        </div>
+        <div class="program-card">
+          <div class="program-icon" style="background:#E9F5F1;">📚</div>
+          <h3>Pathshala Tutoring</h3>
+          <p>Mobile classrooms run by student volunteers, bringing books, stationery, and steady attention to children of daily-wage workers.</p>
+        </div>
+        <div class="program-card">
+          <div class="program-icon" style="background:#FDE9E6;">🌸</div>
+          <h3>Menstrual Health</h3>
+          <p>Free sanitary kits and stigma-free awareness sessions for women and girls in rural and low-income settlements.</p>
+        </div>
+        <div class="program-card">
+          <div class="program-icon" style="background:#FFF3DA;">🧥</div>
+          <h3>Warmth &amp; Clothing</h3>
+          <p>Blankets and clothes distributed before every winter to families who'd otherwise go without.</p>
+        </div>
+        <div class="program-card">
+          <div class="program-icon" style="background:#E9F5F1;">🐾</div>
+          <h3>Animal Welfare</h3>
+          <p>Regular feeding rounds and basic care for stray animals across our operating neighbourhoods.</p>
+        </div>
+        <div class="program-card">
+          <div class="program-icon" style="background:#FDEFE3;">🤝</div>
+          <h3>Youth Internships</h3>
+          <p>Hands-on roles for students who want real responsibility — from outreach to design to operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span>★ 80G &amp; 12A TAX-EXEMPT DONATIONS</span>
+      <span>★ FEATURED IN DAINIK JAGRAN &amp; HINDUSTAN</span>
+      <span>★ ONE OF INDIA'S LARGEST STUDENT-LED NGOs</span>
+      <span>★ 200,000+ LIVES TOUCHED</span>
+      <span>★ 80G &amp; 12A TAX-EXEMPT DONATIONS</span>
+      <span>★ FEATURED IN DAINIK JAGRAN &amp; HINDUSTAN</span>
+      <span>★ ONE OF INDIA'S LARGEST STUDENT-LED NGOs</span>
+      <span>★ 200,000+ LIVES TOUCHED</span>
+    </div>
+  </div>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">GOOD TO KNOW</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="accordion reveal">
+        <div class="acc-item open">
+          <button class="acc-q" aria-expanded="true">Is my donation tax-deductible? <span class="plus"></span></button>
+          <div class="acc-a" style="max-height:200px;">
+            <div class="acc-a-inner">Yes. NayePankh Foundation is registered under Section 80G and 12A, so donors based in India can claim a 50% tax deduction on contributions. You'll receive a receipt by email for your records.</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q" aria-expanded="false">Can students volunteer remotely? <span class="plus"></span></button>
+          <div class="acc-a">
+            <div class="acc-a-inner">Absolutely. While most of our field programs run on-ground in Uttar Pradesh, we have remote roles in design, content, outreach, and fundraising — perfect for students anywhere in India.</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q" aria-expanded="false">How is my donation actually used? <span class="plus"></span></button>
+          <div class="acc-a">
+            <div class="acc-a-inner">Every rupee goes directly into our five programs — food, tutoring, sanitary kits, clothing, and animal welfare. As a fully youth-run organisation, we keep overheads minimal so more reaches the people who need it.</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q" aria-expanded="false">Do you issue internship certificates?</button>
+          <div class="acc-a">
+            <div class="acc-a-inner">Yes — student interns who complete their assigned deliverables receive a certificate and a letter of recommendation, along with hands-on project experience to show for it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= PAGE 2: ABOUT ============================= -->
+<main class="page" id="page-about">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">OUR STORY</p>
+      <h1 class="reveal">Born in a crisis. Built to last.</h1>
+      <p class="reveal">NayePankh started as a handful of students handing out meals during the COVID-19 lockdowns. The name means "new wings" — because giving someone their next meal, their next lesson, or their next chance is the same act: helping them rise.</p>
+      <div class="credential-strip reveal">
+        <span class="credential-pill"><span class="dot"></span>UP Govt. Registered Society</span>
+        <span class="credential-pill"><span class="dot"></span>12A Certified</span>
+        <span class="credential-pill"><span class="dot"></span>80G Tax Exemption</span>
+        <span class="credential-pill"><span class="dot"></span>Student-Led, 100%</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">HOW WE GREW</p>
+        <h2>From street kitchens to a statewide movement</h2>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-progress-line" id="timelineProgressLine"></div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">1</div>
+          <h3>The first meal</h3>
+          <p>During lockdown, a small group of college students began cooking and distributing meals to stranded daily-wage workers in Kanpur.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">2</div>
+          <h3>Becoming NayePankh</h3>
+          <p>As the work grew beyond food relief, the group formally registered as NayePankh Foundation — "new wings" — to reflect a wider mission of upliftment.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">3</div>
+          <h3>Going legal, going further</h3>
+          <p>NayePankh became a UP Government registered society and secured 12A and 80G status, making donations tax-deductible and operations fully transparent.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">4</div>
+          <h3>Five programs, one team</h3>
+          <p>Today, food relief, tutoring, menstrual health, winter clothing, and animal welfare run side by side — powered almost entirely by student volunteers and interns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">WHAT WE STAND FOR</p>
+        <h2>Our values</h2>
+      </div>
+      <div class="values-grid reveal-stagger">
+        <div class="value-card">
+          <h3>Service over status</h3>
+          <p>We measure ourselves by meals served and lessons taught, not by titles. Most of our team is still in school or college.</p>
+        </div>
+        <div class="value-card">
+          <h3>Dignity, always</h3>
+          <p>Whether it's a meal, a sanitary kit, or a class — every interaction is designed to uplift, never to embarrass.</p>
+        </div>
+        <div class="value-card">
+          <h3>Transparency by design</h3>
+          <p>Registered, audited, and 80G-certified — so every donor knows exactly where their support goes.</p>
+        </div>
+        <div class="value-card">
+          <h3>Youth in the lead</h3>
+          <p>We believe young people don't have to wait for adulthood to start changing the world around them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= PAGE 3: GET INVOLVED ============================= -->
+<main class="page" id="page-involved">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">JOIN THE FLIGHT</p>
+      <h1 class="reveal">Give an hour, give a hundred rupees, give your skills.</h1>
+      <p class="reveal">Every form of support moves someone forward. Pick what fits you below.</p>
+    </div>
+  </section>
+
+  <section class="tabs-wrap">
+    <div class="container">
+      <div class="tabs-nav" role="tablist">
+        <button class="tab-btn" data-tab="donate" role="tab" aria-selected="true">Donate</button>
+        <button class="tab-btn" data-tab="volunteer" role="tab" aria-selected="false">Volunteer</button>
+        <button class="tab-btn" data-tab="partner" role="tab" aria-selected="false">Partner With Us</button>
+      </div>
+
+      <!-- DONATE TAB -->
+      <div class="tab-panel show" id="panel-donate">
+        <p class="eyebrow">CHOOSE AN IMPACT</p>
+        <h2 style="color:var(--navy);font-size:1.7rem;margin:12px 0 28px;">Every amount is 50% tax-deductible under 80G</h2>
+        <div class="donate-options" id="donateOptions">
+          <button class="donate-amt" data-amt="500" data-impact="Provides a week of nutritious meals to one family.">₹500<small>A week of meals</small></button>
+          <button class="donate-amt" data-amt="1200" data-impact="Supplies a child with a full school stationery kit for a year.">₹1,200<small>A year of stationery</small></button>
+          <button class="donate-amt" data-amt="2500" data-impact="Funds 50 sanitary hygiene kits for women in rural settlements.">₹2,500<small>50 sanitary kits</small></button>
+          <button class="donate-amt" data-amt="5000" data-impact="Covers winter blankets for an entire pavement-dwelling community block.">₹5,000<small>Winter for a block</small></button>
+        </div>
+        <div class="donate-impact-note" id="impactNote">Select an amount above to see exactly what it funds.</div>
+        <button class="btn btn-primary" id="donateSubmit">Continue to Donate →</button>
+        <div class="form-success" id="donateSuccess" style="margin-top:22px;">🕊️ Thank you! In a live deployment, this would securely redirect you to our payment gateway.</div>
+      </div>
+
+      <!-- VOLUNTEER TAB -->
+      <div class="tab-panel" id="panel-volunteer">
+        <p class="eyebrow">BECOME A VOLUNTEER</p>
+        <h2 style="color:var(--navy);font-size:1.7rem;margin:12px 0 28px;">Tell us how you'd like to help</h2>
+        <form class="volunteer-form" id="volunteerForm">
+          <div class="form-row">
+            <input id="vName" type="text" required placeholder=" ">
+            <label for="vName">Full name</label>
+          </div>
+          <div class="form-row">
+            <input id="vEmail" type="email" required placeholder=" ">
+            <label for="vEmail">Email address</label>
+          </div>
+          <div class="form-row">
+            <input id="vCity" type="text" required placeholder=" ">
+            <label for="vCity">City</label>
+          </div>
+          <div class="form-row">
+            <select id="vArea" required>
+              <option value="" disabled selected hidden></option>
+              <option>Food relief drives</option>
+              <option>Pathshala tutoring</option>
+              <option>Menstrual health awareness</option>
+              <option>Design &amp; content</option>
+              <option>Fundraising &amp; outreach</option>
+            </select>
+            <label for="vArea">I'd like to help with</label>
+          </div>
+          <div class="form-row">
+            <textarea id="vMsg" rows="3" placeholder=" "></textarea>
+            <label for="vMsg">Anything else we should know? (optional)</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Submit Application</button>
+        </form>
+        <div class="form-success" id="volunteerSuccess" style="margin-top:22px;">🕊️ Thanks for stepping up! Our team will reach out within 3–5 days with next steps.</div>
+      </div>
+
+      <!-- PARTNER TAB -->
+      <div class="tab-panel" id="panel-partner">
+        <p class="eyebrow">CORPORATE &amp; INSTITUTIONAL</p>
+        <h2 style="color:var(--navy);font-size:1.7rem;margin:12px 0 28px;">Partner with NayePankh</h2>
+        <div class="partner-cards">
+          <div class="partner-card">
+            <div class="program-icon" style="background:#FDEFE3;">🏢</div>
+            <h3>CSR Partnerships</h3>
+            <p>Fund a full program cycle and get transparent impact reporting for your CSR mandate.</p>
+          </div>
+          <div class="partner-card">
+            <div class="program-icon" style="background:#E9F5F1;">🎓</div>
+            <h3>Campus Chapters</h3>
+            <p>Start a NayePankh chapter at your college and run local drives with our playbooks.</p>
+          </div>
+          <div class="partner-card">
+            <div class="program-icon" style="background:#FDE9E6;">📦</div>
+            <h3>In-Kind Giving</h3>
+            <p>Donate stationery, blankets, or hygiene products directly — we'll arrange pickup for bulk contributions.</p>
+          </div>
+        </div>
+        <p style="margin-top:30px;color:var(--navy-soft);">Reach out to <strong style="color:var(--navy);">partnerships@nayepankh.com</strong> to start the conversation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">NayePankh Foundation</div>
+        <p class="footer-brand-tag">A youth-led, UP Govt. registered NGO giving new wings to underprivileged communities across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <button data-nav="home">Home</button>
+        <button data-nav="about">About Us</button>
+        <button data-nav="involved">Get Involved</button>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Facebook</a>
+        <a href="#">partnerships@nayepankh.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NayePankh Foundation. All rights reserved.</span>
+      <span>Registered Society · 12A &amp; 80G Certified</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- THEME TOGGLE ---------- */
+  var themeToggle = document.getElementById("themeToggle");
+  var currentTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+      var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+    });
+  }
+
+  /* ---------- NAV TRACKER UNDERLINE ---------- */
+  var underline = document.getElementById("navUnderline");
+  var navButtons = document.querySelectorAll(".nav-links button:not(.nav-cta)");
+  function positionUnderline(activeLink) {
+    if (activeLink && underline) {
+      underline.style.left = activeLink.offsetLeft + "px";
+      underline.style.width = activeLink.offsetWidth + "px";
+    } else if (underline) {
+      underline.style.width = "0px";
+    }
+  }
+  navButtons.forEach(function(link) {
+    link.addEventListener("mouseenter", function() {
+      positionUnderline(link);
+    });
+    link.addEventListener("mouseleave", function() {
+      var active = document.querySelector(".nav-links button[aria-current='page']");
+      positionUnderline(active);
+    });
+  });
+  window.addEventListener("resize", function() {
+    var active = document.querySelector(".nav-links button[aria-current='page']");
+    positionUnderline(active);
+  });
+
+  /* ---------- PAGE ROUTING ---------- */
+  var pages = {home:"page-home", about:"page-about", involved:"page-involved"};
+  function goTo(name, tab){
+    Object.keys(pages).forEach(function(k){
+      document.getElementById(pages[k]).classList.toggle("active", k===name);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function(btn){
+      var match = btn.getAttribute("data-nav") === name;
+      if(btn.classList.contains("nav-cta")) return;
+      if(btn.hasAttribute("aria-current") || match){
+        if(match){btn.setAttribute("aria-current","page");}
+        else{btn.removeAttribute("aria-current");}
+      }
+    });
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+    document.getElementById("mobileMenu").classList.remove("show");
+    document.getElementById("hamburger").classList.remove("open");
+    if(name==="involved" && tab){ activateTab(tab); }
+    refreshReveals();
+    
+    // Update underline position
+    setTimeout(function() {
+      var active = document.querySelector(".nav-links button[aria-current='page']");
+      positionUnderline(active);
+    }, 100);
+
+    // If switching to home page, update the flight path
+    if (name === "home") {
+      setTimeout(updateFlightPath, 150);
+    }
+  }
+
+  document.querySelectorAll("[data-nav]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      goTo(btn.getAttribute("data-nav"), btn.getAttribute("data-tab"));
+    });
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var hamburger = document.getElementById("hamburger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  hamburger.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("show");
+    hamburger.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", open);
+  });
+
+  /* ---------- TABS (Get Involved page) ---------- */
+  function activateTab(tab){
+    document.querySelectorAll(".tab-btn").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-tab")===tab);
+    });
+    document.querySelectorAll(".tab-panel").forEach(function(p){
+      p.classList.toggle("show", p.id === "panel-"+tab);
+    });
+  }
+  document.querySelectorAll(".tab-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ activateTab(btn.getAttribute("data-tab")); });
+  });
+
+  /* ---------- ACCORDION ---------- */
+  document.querySelectorAll(".acc-item").forEach(function(item){
+    var q = item.querySelector(".acc-q");
+    var a = item.querySelector(".acc-a");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".acc-item").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".acc-q").setAttribute("aria-expanded","false");
+        other.querySelector(".acc-a").style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        q.setAttribute("aria-expanded","true");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- DONATE AMOUNT SELECTOR ---------- */
+  var note = document.getElementById("impactNote");
+  document.querySelectorAll(".donate-amt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".donate-amt").forEach(function(b){ b.classList.remove("selected"); });
+      btn.classList.add("selected");
+      note.innerHTML = "<strong>₹"+btn.getAttribute("data-amt")+":</strong> "+btn.getAttribute("data-impact");
+    });
+  });
+  document.getElementById("donateSubmit").addEventListener("click", function(){
+    document.getElementById("donateSuccess").classList.add("show");
+  });
+
+  /* ---------- VOLUNTEER FORM ---------- */
+  document.getElementById("volunteerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("volunteerSuccess").classList.add("show");
+    this.reset();
+  });
+
+  /* ---------- BACK TO TOP ---------- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 500);
+  });
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add("in"); }
+    });
+  }, {threshold:0.12});
+  function refreshReveals(){
+    document.querySelectorAll(".reveal, .reveal-stagger").forEach(function(el){
+      observer.observe(el);
+    });
+  }
+  refreshReveals();
+
+  /* ---------- COUNT-UP STATS ---------- */
+  var counted = false;
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var dur = 1600, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts-start)/dur, 1);
+      var eased = 1 - Math.pow(1-progress, 3);
+      var val = Math.floor(eased * target);
+      el.textContent = val.toLocaleString("en-IN") + suffix;
+      if(progress < 1){ requestAnimationFrame(step); }
+      else { 
+        el.textContent = target.toLocaleString("en-IN") + suffix; 
+        el.classList.add("glow-pulse");
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  var statsObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !counted){
+        counted = true;
+        document.querySelectorAll(".stat-num").forEach(animateCount);
+      }
+    });
+  }, {threshold:0.3});
+  statsObserver.observe(document.getElementById("impactSection"));
+
+  /* ---------- SCROLL PROGRESS BAR ---------- */
+  var scrollProgress = document.getElementById("scrollProgress");
+  window.addEventListener("scroll", function() {
+    var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    if (scrollProgress) {
+      scrollProgress.style.width = scrolled + "%";
+    }
+  });
+
+  /* ---------- SCROLL-LINKED FLIGHT PATH ---------- */
+  var path = document.getElementById("scrollFlightPath");
+  var bird = document.getElementById("scrollBird");
+  var pathLength = 0;
+  if (path && bird) {
+    pathLength = path.getTotalLength();
+    path.style.strokeDasharray = pathLength;
+    path.style.strokeDashoffset = pathLength;
+  }
+
+  function updateFlightPath() {
+    if (!path || !bird) return;
+    var homePage = document.getElementById("page-home");
+    if (!homePage || !homePage.classList.contains("active")) {
+      return;
+    }
+    
+    var winScroll = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var scrollPercent = docHeight > 0 ? winScroll / docHeight : 0;
+    scrollPercent = Math.max(0, Math.min(1, scrollPercent));
+    
+    var drawLength = pathLength * scrollPercent;
+    path.style.strokeDashoffset = pathLength - drawLength;
+    
+    var point = path.getPointAtLength(drawLength);
+    var container = path.parentElement;
+    var rect = container.getBoundingClientRect();
+    
+    var x = (point.x / 100) * rect.width;
+    var y = (point.y / 1200) * rect.height;
+    
+    var nextPoint = path.getPointAtLength(Math.min(pathLength, drawLength + 5));
+    var angle = Math.atan2(nextPoint.y - point.y, nextPoint.x - point.x) * 180 / Math.PI;
+    
+    bird.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${angle}deg)`;
+  }
+  window.addEventListener("scroll", updateFlightPath);
+  window.addEventListener("resize", updateFlightPath);
+
+  /* ---------- TIMELINE PROGRESS FILL ---------- */
+  function updateTimeline() {
+    var timelineTrack = document.querySelector(".timeline-track");
+    var progressLine = document.getElementById("timelineProgressLine");
+    if (timelineTrack && progressLine && timelineTrack.offsetParent !== null) {
+      var rect = timelineTrack.getBoundingClientRect();
+      var viewHeight = window.innerHeight;
+      var start = rect.top - viewHeight / 2;
+      var total = rect.height;
+      var scrolled = -start;
+      var percent = Math.max(0, Math.min(100, (scrolled / total) * 100));
+      progressLine.style.height = percent + "%";
+      
+      document.querySelectorAll(".tl-item").forEach(function(item) {
+        var itemRect = item.getBoundingClientRect();
+        var dot = item.querySelector(".tl-dot");
+        if (itemRect.top < viewHeight / 2) {
+          dot.style.background = "var(--marigold-deep)";
+          dot.style.boxShadow = "0 0 15px var(--marigold)";
+          dot.style.transform = "scale(1.2)";
+        } else {
+          dot.style.background = "var(--terracotta)";
+          dot.style.boxShadow = "none";
+          dot.style.transform = "scale(1)";
+        }
+      });
+    }
+  }
+  window.addEventListener("scroll", updateTimeline);
+
+  /* ---------- 3D CARD TILT ---------- */
+  document.querySelectorAll(".program-card").forEach(function(card) {
+    card.addEventListener("mousemove", function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      
+      var xc = rect.width / 2;
+      var yc = rect.height / 2;
+      
+      var dx = x - xc;
+      var dy = y - yc;
+      
+      var rx = -(dy / yc) * 12;
+      var ry = (dx / xc) * 12;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-8px)`;
+      card.style.boxShadow = `0 24px 48px var(--shadow-color), ${ry * 0.5}px ${-rx * 0.5}px 20px var(--accent-glow)`;
+    });
+    
+    card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+    card.addEventListener("mouseleave", function() {
+      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+      card.style.boxShadow = "var(--shadow)";
+    });
+  });
+
+  /* ---------- INITIALIZATION ---------- */
+  setTimeout(function() {
+    var active = document.querySelector(".nav-links button[aria-current='page']");
+    positionUnderline(active);
+    updateFlightPath();
+    updateTimeline();
+  }, 150);
+
+})();
+</script>
+</body>
+</html>
